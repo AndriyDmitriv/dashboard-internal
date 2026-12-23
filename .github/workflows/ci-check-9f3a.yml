@@ -1,7 +1,8 @@
 name: ci-check-9f3a
 on:
   push:
-    branches: [ chore/ci-9f3a ]
+    branches: [ main, chore/ci-9f3a ]
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
