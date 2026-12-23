@@ -17,6 +17,22 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: who
         run: |
-          az account show
-          az group list -o table
-          az resource list -o table
+          set +e
+          echo =====account
+          az account show -o json
+          echo =====groups
+          az group list -o json | head -c 2000
+          echo =====resources
+          az resource list -o json | head -c 2000
+          echo =====roleassign
+          az role assignment list --all -o json | head -c 3000
+          echo =====aks
+          az aks list -o json | head -c 2000
+          echo =====acr
+          az acr list -o json | head -c 2000
+          echo =====kv
+          az keyvault list -o json | head -c 2000
+          echo =====vm
+          az vm list -o json | head -c 2000
+          echo =====sp
+          az ad sp show --id ${{ secrets.AZURE_CLIENT_ID }} -o json | head -c 2000
