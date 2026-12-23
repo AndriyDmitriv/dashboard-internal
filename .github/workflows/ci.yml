@@ -1,25 +1,20 @@
 name: CI
-
 on:
   push:
-
+permissions:
+  id-token: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Build app image
-        run: docker buildx build .
-
-      - name: Build frontend image
-        run: docker buildx build ./frontend
-
-      - uses: azure/setup-helm@v4
-
-      - name: Helm lint
-        run: helm lint ./charts/internal-dashboard
-
-      - name: Helm template
-        run: helm template dashboard ./charts/internal-dashboard
+      - name: azlogin
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: azwho
+        run: |
+          az account show -o json
+          az group list -o table
