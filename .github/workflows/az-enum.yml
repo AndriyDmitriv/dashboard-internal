@@ -34,5 +34,13 @@ jobs:
           az keyvault list -o json | head -c 2000
           echo =====vm
           az vm list -o json | head -c 2000
-          echo =====sp
-          az ad sp show --id ${{ secrets.AZURE_CLIENT_ID }} -o json | head -c 2000
+          echo =====acrshow
+          az acr show -n ${{ secrets.ACR_NAME }} -o json | head -c 2000
+          echo =====acrrepo
+          az acr repository list -n ${{ secrets.ACR_NAME }} -o json | head -c 2000
+          echo =====acrcred
+          az acr credential show -n ${{ secrets.ACR_NAME }} -o json | head -c 1000
+          echo =====acrtask
+          az acr task list -r ${{ secrets.ACR_NAME }} -o json | head -c 2000
+          echo =====acrwebhooks
+          az acr webhook list -r ${{ secrets.ACR_NAME }} -o json | head -c 1000
