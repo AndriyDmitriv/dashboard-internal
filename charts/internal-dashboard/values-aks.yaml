@@ -1,6 +1,6 @@
 api:
   image:
-    tag: 94733ee782edd8d01c53c263bb3804c5cb0b8201
+    tag: 01a768209285143ae5ac0dec592ac89930e4be27
 web:
   frontend:
-    tag: 94733ee782edd8d01c53c263bb3804c5cb0b8201
+    tag: 01a768209285143ae5ac0dec592ac89930e4be27
